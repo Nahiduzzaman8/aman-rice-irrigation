@@ -12,8 +12,8 @@ For transplanted Aman (T. Aman) rice in Bangladesh, the framework predicts **whe
 |---|---|
 | BMD daily rainfall, 35 stations ([Mendeley Data tbrhznpwg9](https://data.mendeley.com/datasets/tbrhznpwg9)) | Observed rainfall for the water-balance labels and the bias correction |
 | BMD-derived FAO-56 reference evapotranspiration ([Mendeley Data xbb2g3snnb](https://data.mendeley.com/datasets/xbb2g3snnb)) | Observed ET0 for the labels and the bias correction |
-| NOAA GEFSv12 reforecast 2000–2019 (`noaa-gefs-retrospective`, AWS Open Data) | Five-member ensemble forecasts for training and validation |
-| NOAA GEFSv12 operational forecasts 2021–2022 (`noaa-gefs-pds`, AWS Open Data) | Forecasts for the test years |
+| NOAA GEFSv12 reforecast 2000–2019 (`noaa-gefs-retrospective`, AWS Open Data) | Five-member ensemble forecasts for training, validation and the 2016–2019 test years |
+| NOAA GEFSv12 operational forecasts 2021–2022 (`noaa-gefs-pds`, AWS Open Data) | Forecasts for the 2021–2022 test years |
 | Published BRRI CROPWAT estimates (Yesmin et al., 2021) | Independent check of the labels (values typed into `cropwat_check/cropwat_check.py`) |
 
 No field measurements and no remote-sensing data are used.
@@ -27,7 +27,7 @@ No field measurements and no remote-sensing data are used.
 3. Corrects the forecasts with empirical quantile mapping for each station and each lead day.
 4. Trains the proposed **Ens-DWB** model and 12 comparison models: Climatology, Persistence, No-rain, Physics (raw and corrected GEFS), Logistic/Ridge, Random Forest, MLP, XGBoost, XGBoost-hybrid, LSTM and DWB.
    - Ens-DWB corrects each ensemble member, runs it through a differentiable water balance, and pools the members with a Deep Sets network.
-5. Evaluates all models on the test years (2021–2022) and on two stations withheld from training (Chuadanga and Tangail). The evaluation includes:
+5. Evaluates all models on the test years (2016–2019 and 2021–2022) and on two stations withheld from training (Chuadanga and Tangail). The evaluation includes:
    - season-block bootstrap confidence intervals
    - McNemar and Wilcoxon paired tests
    - ablation and label-sensitivity studies
